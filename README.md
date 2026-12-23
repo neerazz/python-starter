@@ -11,6 +11,8 @@ Ready-to-code Python project managed with `uv`. Open `main.py` and start writing
 | `tests/test_main.py` | Smoke tests for `main()` and `bootstrap.py` wiring. |
 | `tests/test_api_calls.py` | Mocked API tests (`httpx.MockTransport` and `unittest.mock.patch`), including error handling. |
 | `tests/test_api_auth_mocking.py` | Mocked authentication tests (acting as `user_a` / `user_b`, `401`/`403` checks, and `API_KEY` env injection). |
+| `tests/mock_api.py` | Reusable in-memory mock API (`create_jwt_mock_api`) that validates Bearer JWT signature, issuer, audience, and expiry. |
+| `tests/test_jwt_validation.py` | End-to-end JWT validation tests against `tests/mock_api.py` (valid `token_a`, wrong issuer, wrong audience, expired, bad signature, missing token). |
 | `tests/test_file_operations.py` | File metadata, reading, and missing-file tests using `tmp_path`. |
 | `tests/test_data_driven.py` | Data-driven (`@pytest.mark.parametrize`) input → expected output scenarios. |
 | `pyproject.toml` | Dependencies (`httpx`, `python-dotenv`), dev tools (`ruff`, `pytest`), and tool settings. |

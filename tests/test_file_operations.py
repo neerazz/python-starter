@@ -19,3 +19,17 @@ def test_missing_file_raises(tmp_path: Path) -> None:
     assert not missing.exists()
     with pytest.raises(FileNotFoundError):
         missing.read_text(encoding="utf-8")
+
+
+def test_reading_directory_as_file_raises(tmp_path: Path) -> None:
+    folder = tmp_path / "subfolder"
+    folder.mkdir()
+    with pytest.raises(IsADirectoryError):
+        folder.read_text(encoding="utf-8")
+
+
+def test_invalid_utf8_bytes_raises(tmp_path: Path) -> None:
+    binary_file = tmp_path / "corrupt.bin"
+    binary_file.write_bytes(b"\xff\xfe\x00\x80")
+    with pytest.raises(UnicodeDecodeError):
+        binary_file.read_text(encoding="utf-8")
