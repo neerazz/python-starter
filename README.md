@@ -8,7 +8,11 @@ Ready-to-code Python project managed with `uv`. Open `main.py` and start writing
 | --- | --- |
 | `main.py` | **Start here.** Entry point with common imports, `logger`, and `http_client` ready to use. |
 | `bootstrap.py` | Loads `.env`, configures structured stdout logging (`logger`), and builds the default `httpx.Client` (`http_client`). |
-| `tests/test_main.py` | Starter `pytest` suite covering `main()`, bootstrap wiring, an API call, and file info lookup. |
+| `tests/test_main.py` | Smoke tests for `main()` and `bootstrap.py` wiring. |
+| `tests/test_api_calls.py` | Mocked API tests (`httpx.MockTransport` and `unittest.mock.patch`), including error handling. |
+| `tests/test_api_auth_mocking.py` | Mocked authentication tests (acting as `user_a` / `user_b`, `401`/`403` checks, and `API_KEY` env injection). |
+| `tests/test_file_operations.py` | File metadata, reading, and missing-file tests using `tmp_path`. |
+| `tests/test_data_driven.py` | Data-driven (`@pytest.mark.parametrize`) input → expected output scenarios. |
 | `pyproject.toml` | Dependencies (`httpx`, `python-dotenv`), dev tools (`ruff`, `pytest`), and tool settings. |
 | `.env.example` | Environment variable template (`LOG_LEVEL`, `API_BASE_URL`, `API_KEY`). Copy to `.env` for local overrides. |
 
